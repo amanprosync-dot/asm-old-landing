@@ -10,13 +10,8 @@
   var FULL_URL = "";
   // --------------------
 
-  var KEY = "prosync_offer15_end"; // the timer starts on the first visit
-  var end = 0;
-  try { end = Number(localStorage.getItem(KEY)); } catch (e) {}
-  if (!end) {
-    end = Date.now() + MINUTES * 60000;
-    try { localStorage.setItem(KEY, String(end)); } catch (e) {}
-  }
+  // The timer restarts every time the page is loaded or refreshed.
+  var end = Date.now() + MINUTES * 60000;
 
   var interval;
 
