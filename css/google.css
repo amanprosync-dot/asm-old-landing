@@ -1,0 +1,79 @@
+/* Google Ads landing page (google.html) */
+:root { --navy: #102a43; --teal: #0b6e69; --ink: #1f2933; --soft: #f2f6f8; --line: #d5dee5; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: 400 16px/1.6 "Open Sans", sans-serif; color: var(--ink); background: #fff; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--teal); }
+h1, h2, h3 { font-family: "Poppins", sans-serif; color: var(--navy); line-height: 1.25; }
+h1 { font-size: 40px; }
+h2 { font-size: 26px; margin-bottom: 18px; }
+h3 { font-size: 18px; margin-bottom: 8px; }
+p + p { margin-top: 12px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+section { padding: 48px 0; }
+.alt, .hero { background: var(--soft); }
+.small, .note { font-size: 13px; line-height: 1.5; }
+.note { margin-top: 16px; }
+.todo { background: #fff3a3; color: #5c4600; outline: 1px dashed #b38f00; }
+
+.top { background: var(--navy); color: #fff; font-size: 13px; padding: 8px 0; }
+.top .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; }
+
+.hero { padding: 28px 0 40px; }
+.hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-areas: "copy form" "checks form"; grid-template-rows: auto 1fr; gap: 20px 40px; align-items: start; }
+.hero-copy { grid-area: copy; }
+.lead { font-size: 18px; margin-top: 12px; }
+.who-am-i { display: flex; gap: 12px; align-items: center; margin-top: 16px; }
+.who-am-i img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 45% 25%; }
+.who-am-i p { line-height: 1.4; }
+.facts { margin-top: 16px; }
+
+.signup { grid-area: form; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+.signup h2 { font-size: 21px; margin-bottom: 8px; }
+.signup label { display: block; font-size: 14px; font-weight: 700; margin-top: 10px; }
+.signup input:not([type="checkbox"]) { width: 100%; font: inherit; padding: 10px; border: 1px solid #9aa9b5; border-radius: 6px; }
+.signup .consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; margin: 14px 0; }
+.consent input { width: 18px; height: 18px; margin-top: 2px; flex: none; }
+.signup .small { margin-top: 10px; }
+button, .cta { display: block; width: 100%; font: 700 18px "Poppins", sans-serif; color: #fff; background: var(--teal); border: 0; border-radius: 6px; padding: 14px 20px; cursor: pointer; text-align: center; text-decoration: none; }
+button:hover, .cta:hover { filter: brightness(1.1); }
+:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+
+.checks, .crosses { list-style: none; }
+.checks { grid-area: checks; }
+.checks li, .crosses li { position: relative; padding-left: 28px; margin-bottom: 8px; }
+.checks li::before, .crosses li::before { position: absolute; left: 0; font-weight: 700; }
+.checks li::before { content: "\2713"; color: var(--teal); }
+.crosses li::before { content: "\2717"; color: #9b2c2c; }
+
+.proof { padding: 22px 0; border-block: 1px solid var(--line); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: center; font-size: 14px; }
+.stats p { margin: 0; }
+.stats b { display: block; font-size: 20px; color: var(--navy); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+.box footer { margin-top: 10px; font-size: 14px; }
+.photo { border-radius: 10px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style-position: inside; }
+.steps li { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+.steps b { display: block; color: var(--navy); }
+.plain { padding-left: 20px; }
+.plain li { margin-bottom: 8px; }
+.faq details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+.faq summary { cursor: pointer; font-weight: 700; }
+.faq details p { margin-top: 8px; }
+.final { background: var(--navy); color: #fff; text-align: center; }
+.final h2 { color: #fff; margin-bottom: 8px; }
+.final .cta { max-width: 320px; margin: 18px auto 0; }
+.site { padding: 30px 0; font-size: 14px; background: var(--soft); }
+.site p + p { margin-top: 14px; }
+
+@media (max-width: 800px) {
+  h1 { font-size: 28px; }
+  .hero { padding-top: 18px; }
+  .hero-grid { grid-template-columns: 1fr; grid-template-areas: "copy" "form" "checks"; grid-template-rows: none; }
+  .two, .three, .steps { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+}
