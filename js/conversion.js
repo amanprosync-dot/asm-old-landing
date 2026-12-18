@@ -6,10 +6,11 @@
   // No conversion is sent while this is empty.
   var SEND_TO = "";
 
-  // Instamojo adds payment_id and payment_status to the redirect URL.
+  // Razorpay payment links add razorpay_payment_id and razorpay_payment_link_status
+  // to the callback URL (set the callback URL to thank-you.html in the Razorpay dashboard).
   var params = new URLSearchParams(location.search);
-  var paymentId = params.get("payment_id");
-  if (!SEND_TO || !window.gtag || !paymentId || params.get("payment_status") !== "Credit") return;
+  var paymentId = params.get("razorpay_payment_id");
+  if (!SEND_TO || !window.gtag || !paymentId || params.get("razorpay_payment_link_status") !== "paid") return;
 
   window.gtag("event", "conversion", {
     send_to: SEND_TO,

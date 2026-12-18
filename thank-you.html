@@ -1,31 +1,81 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
+    <meta name="robots" content="noindex, nofollow" />
     <title>Your seat is booked | ProSync Education</title>
     <link rel="icon" href="images/favicon.png" />
     <link rel="stylesheet" href="css/fonts.css" />
-    <link rel="stylesheet" href="css/google.css" />
+    <link rel="stylesheet" href="css/thank-you.css" />
   </head>
   <body>
-    <!-- Set this page as the redirect URL on the Instamojo payment link. -->
-    <main>
-      <section>
-        <div class="wrap">
-          <h1>Thank you for registering</h1>
-          <p class="lead"><span data-session-date>Every Saturday</span>, 11AM-2PM IST. The workshop is live, with no recording.</p>
-          <ol class="plain">
-            <li><a data-calendar href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Amazon+selling+workshop+with+Amar+Bedi&amp;dates=20261219T053000Z/20261219T083000Z" target="_blank" rel="noopener">Add it to your calendar</a></li>
-            <li><a class="todo" href="#">WhatsApp group invite link</a></li>
-            <li class="todo">Short welcome video from Amar</li>
-          </ol>
+    <!-- Set this page as the callback URL on the Razorpay payment link.
+         Text marked class="todo" is a placeholder: steps will be defined later. -->
+    <header class="notice">
+      <b>ProSync Education</b> · Independent training. Not affiliated with or
+      endorsed by Amazon.
+    </header>
+
+    <main class="ty">
+      <div class="wrap">
+        <div class="ty-card">
+          <div class="ty-icon" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+          </div>
+          <p class="ty-tag">Payment successful</p>
+          <h1>Thank You! <span class="red">Your Seat Is Confirmed</span></h1>
+          <p class="ty-lead">
+            We're excited to have you at the live
+            <b>Amazon selling workshop with Amar Bedi</b>. Here's what happens next.
+          </p>
+
+          <div class="ty-grid">
+            <div class="cal" aria-label="Workshop date">
+              <div class="cal-head"><span id="cal-month">Workshop date</span><em>Live</em></div>
+              <div class="cal-grid" id="cal-grid"></div>
+              <div class="cal-foot">
+                <b data-session-date>Every Saturday</b> · 11AM-2PM IST
+                <a data-calendar href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Amazon+selling+workshop+with+Amar+Bedi&amp;dates=20261219T053000Z/20261219T083000Z" target="_blank" rel="noopener">+ Add to Google Calendar</a>
+              </div>
+            </div>
+
+            <ol class="ty-steps">
+              <li>
+                <span class="ty-num">1</span>
+                <span><b class="todo">Step 1: to be defined</b><small class="todo">Short description</small></span>
+              </li>
+              <li>
+                <span class="ty-num">2</span>
+                <span><b class="todo">Step 2: to be defined</b><small class="todo">Short description</small></span>
+              </li>
+              <li>
+                <span class="ty-num">3</span>
+                <span><b class="todo">Step 3: to be defined</b><small class="todo">Short description</small></span>
+              </li>
+            </ol>
+          </div>
+
+          <p class="ty-note">
+            Haven't received anything within a few minutes? Check your spam
+            folder or write to
+            <a href="mailto:support@prosyncedu.com">support@prosyncedu.com</a>.
+          </p>
         </div>
-      </section>
+      </div>
     </main>
 
+    <footer class="ty-foot">
+      <p>&copy; 2026 ProSync Infotech Pvt. Ltd. All rights reserved.</p>
+      <p>
+        <a href="privacy.html">Privacy Policy</a> &middot;
+        <a href="terms.html">Terms &amp; Conditions</a> &middot;
+        <a href="refund.html">Cancellation &amp; Refund Policy</a>
+      </p>
+    </footer>
+
     <script src="js/session.js?v=2" defer></script>
+    <script src="js/thank-you.js" defer></script>
     <script src="js/tracking.js" defer></script>
     <script src="js/conversion.js" defer></script>
   </body>

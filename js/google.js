@@ -6,7 +6,7 @@
   // URL that receives each lead (CRM webhook or Google Apps Script).
   // WHILE THIS IS EMPTY, LEADS ARE NOT SAVED ANYWHERE.
   var LEAD_ENDPOINT = "";
-  var PAYMENT_URL = "https://imjo.in/pqWGtj";
+  var PAYMENT_URL = "https://rzp.io/rzp/NMUfS4Eg";
   // --------------------
 
   var form = document.getElementById("register");
