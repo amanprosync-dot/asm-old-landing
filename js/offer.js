@@ -1,43 +1,30 @@
-/* 15-minute offer on index.html: ₹195, then ₹999. */
+/* Registration countdown on index.html.
+   Counts down to the next Saturday 11AM IST, then restarts for the following
+   Saturday and updates every session date on the page (see session.js). */
 (function () {
   "use strict";
 
-  // ----- SETTINGS -----
-  var MINUTES = 15;
-  var OFFER_URL = "https://imjo.in/pqWGtj"; // charges ₹195
-  // Payment link that charges ₹999. MUST be filled in before going live,
-  // otherwise visitors still pay ₹195 after the timer ends.
-  var FULL_URL = "";
-  // --------------------
-
-  // The timer restarts every time the page is loaded or refreshed.
-  var end = Date.now() + MINUTES * 60000;
-
-  var interval;
+  var S = window.SESSION;
+  var end = S.nextStart(Date.now());
 
   function pad(n) { return String(n).padStart(2, "0"); }
 
-  function expire() {
-    document.querySelectorAll("[data-price]").forEach(function (el) { el.textContent = "₹999"; });
-    document.querySelectorAll("[data-offer]").forEach(function (el) { el.hidden = true; });
-    document.querySelectorAll("[data-ended]").forEach(function (el) { el.hidden = false; });
-    if (!FULL_URL) {
-      console.warn("FULL_URL is empty: the payment link still charges ₹195.");
-      return;
-    }
-    document.querySelectorAll('a[href="' + OFFER_URL + '"]').forEach(function (a) { a.href = FULL_URL; });
-  }
-
   function tick() {
-    var left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-    document.querySelectorAll('[data-unit="minutes"]').forEach(function (el) { el.textContent = pad(Math.floor(left / 60)); });
-    document.querySelectorAll('[data-unit="seconds"]').forEach(function (el) { el.textContent = pad(left % 60); });
-    if (!left) {
-      clearInterval(interval);
-      expire();
+    var now = Date.now();
+    if (now >= end) {
+      end = S.nextStart(now);
+      S.apply(end);
     }
+    var left = Math.max(0, Math.ceil((end - now) / 1000));
+    var v = { days: Math.floor(left / 86400), hours: Math.floor(left / 3600) % 24, minutes: Math.floor(left / 60) % 60, seconds: left % 60 };
+    document.querySelectorAll("[data-countdown]").forEach(function (box) {
+      Object.keys(v).forEach(function (unit) {
+        var el = box.querySelector('[data-unit="' + unit + '"]');
+        if (el) el.textContent = pad(v[unit]);
+      });
+    });
   }
 
-  interval = setInterval(tick, 1000);
+  setInterval(tick, 1000);
   tick();
 })();

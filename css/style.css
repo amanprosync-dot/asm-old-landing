@@ -295,10 +295,6 @@ body { padding-bottom: 86px; }
 .price-tag { padding: 7px 20px; font-size: 15px; color: #fff; background: linear-gradient(#22b357, #137a38); box-shadow: 0 4px 12px rgba(34, 179, 87, .45); }
 .price-tag[data-ended] { color: #000; background: linear-gradient(#ffd54a, #ffab00); box-shadow: 0 4px 12px rgba(255, 171, 0, .4); }
 .price-gst { margin-top: 10px; }
-.price-card:has(.price-tag[data-offer]:not([hidden]))::after {
-  content: "80% OFF"; position: absolute; top: 17px; right: -36px; width: 134px; transform: rotate(45deg);
-  font: 800 13px/26px var(--rubik); color: #fff; background: #e10600; box-shadow: 0 2px 8px rgba(0, 0, 0, .5);
-}
 @keyframes price-glow {
   0%, 100% { box-shadow: 0 0 12px rgba(255, 193, 7, .3); }
   50% { box-shadow: 0 0 32px rgba(255, 193, 7, .75); }
@@ -314,7 +310,6 @@ body { padding-bottom: 86px; }
 .price-row b { font-size: 40px; text-shadow: 0 2px 0 #8a4b00, 0 0 14px rgba(255, 193, 7, .5); }
 .price-tag { margin: 0; padding: 3px 12px; font-size: 12px; }
 .price-gst { flex-basis: 100%; margin: 0; font-size: 11px; }
-.price-card:has(.price-tag[data-offer]:not([hidden]))::after { top: 9px; right: -40px; width: 122px; font-size: 10px; line-height: 18px; }
 .price-card + .btn { margin-top: 18px; }
 @media (max-width: 380px) { .price-row b { font-size: 34px; } .price-row s { font-size: 16px; } }
 
@@ -324,5 +319,23 @@ body { padding-bottom: 86px; }
 .price-row s { font-size: 24px; opacity: .9; }
 .price-row b { font-size: 52px; text-shadow: 0 2px 0 #8a4b00, 0 0 22px rgba(255, 193, 7, .8); }
 .price-tag { padding: 5px 14px; font-size: 15px; }
-.price-card:has(.price-tag[data-offer]:not([hidden]))::after { top: 15px; right: -39px; width: 134px; font-size: 13px; line-height: 24px; }
 @media (max-width: 380px) { .price-row b { font-size: 42px; } .price-row s { font-size: 19px; } }
+
+/* Registration deadline */
+.btn.closed { pointer-events: none; cursor: default; background: #555; border-color: #444; box-shadow: none; filter: grayscale(1); }
+.btn.closed::after { display: none; }
+.price-card { padding-right: 18px; }
+.offer .offer-note { color: #000; }
+.sticky .countdown-small { gap: 6px; }
+.sticky .countdown-small b { width: 46px; }
+.offer-timer b { width: 58px; }
+@media (max-width: 600px) { .sticky .countdown-small { gap: 3px; } .sticky .countdown-small b { width: 29px; font-size: 16px; } .sticky .countdown-small span { font-size: 7px; } .offer-timer b { width: 44px; } }
+.btn-sub[hidden], .sticky .btn.closed .btn-main::after { display: none; }
+.hero-hurry { margin-top: 22px; font-size: 20px; color: #ffd54a; }
+.hero-box .offer-note { margin-top: 10px; }
+.hero-box .offer-timer { margin-top: 6px; }
+.hero-box .offer-timer b { width: 56px; height: 50px; font-size: 30px; }
+.hero-close { margin-top: 10px; font-size: 14px; opacity: .85; }
+.sticky .timer-label[data-offer] { text-align: center; }
+.sticky .hurry { color: #ffd54a; font-size: 1.1em; }
+@media (max-width: 600px) { .sticky .timer-label[data-offer] { font-size: 9px; line-height: 1.2; } }
