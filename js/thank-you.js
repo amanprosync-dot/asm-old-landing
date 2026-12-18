@@ -18,3 +18,22 @@
   }
   document.getElementById("cal-grid").innerHTML = html;
 })();
+
+/* Registrant details: from the URL (?name=&email=&phone=) if present, else the
+   details saved by lead.js when the form was submitted. Shown only if found. */
+(function () {
+  "use strict";
+  var q = new URLSearchParams(location.search);
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem("prosync_registrant")) || {}; } catch (e) {}
+  var d = {
+    name: q.get("name") || saved.name || "",
+    email: q.get("email") || saved.email || "",
+    phone: q.get("contact") || q.get("phone") || saved.phone || ""
+  };
+  if (!d.name && !d.email && !d.phone) return;
+  ["name", "email", "phone"].forEach(function (k) {
+    document.getElementById("reg-" + k).textContent = d[k] || "-";
+  });
+  document.getElementById("ty-reg").hidden = false;
+})();

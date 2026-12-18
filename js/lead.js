@@ -139,6 +139,9 @@
       console.warn("LEAD_ENDPOINT is empty: this lead was not saved.");
     }
 
+    // Kept so thank-you.html can show who registered after payment.
+    try { localStorage.setItem("prosync_registrant", JSON.stringify({ name: name, email: email, phone: phone })); } catch (e) {}
+
     if (window.fbq) window.fbq("track", "Lead");
     if (window.gtag) window.gtag("event", "generate_lead");
 
