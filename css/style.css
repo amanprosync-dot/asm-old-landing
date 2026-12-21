@@ -559,12 +559,27 @@ body:has(> .site-footer) { padding-bottom: 0; }
 .sf-links a { display: inline-block; transition: color .2s ease, transform .2s ease; }
 .sf-links a:hover { transform: translateX(4px); text-decoration: none; }
 .sf-legal { margin-top: 30px; font-size: 12px; line-height: 1.8; color: #8a8a96; text-align: center; max-width: 960px; margin-left: auto; margin-right: auto; }
-.sf-copy { margin-top: 18px; font-size: 12.5px; text-align: center; color: #a4a4b0; }
+.sf-bar { margin-top: 26px; text-align: center; font-size: 12.5px; line-height: 1.7; color: #a4a4b0; }
+.sf-bar-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 16px; }
+.sf-bar b { color: #fff; }
+.sf-sep { width: 1px; height: 14px; background: rgba(255, 255, 255, .3); }
+.sf-bar a { text-decoration: underline; text-underline-offset: 3px; }
+.sf-bar-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 32px; margin-top: 12px; }
 @media (max-width: 860px) {
   .sf-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
   .sf-brand { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
+  .sf-sep { display: none; }
+  .sf-bar-line { flex-direction: column; gap: 6px; }
   .site-footer { padding: 40px 18px 120px; }
   .sf-grid { grid-template-columns: 1fr; gap: 28px; }
 }
+.sf-social { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.sf-social a { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; line-height: 1.3; color: #fff; }
+.sf-social a:hover { text-decoration: none; }
+.sf-social small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; color: #a4a4b0; }
+.sf-ico { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .15); transition: background .25s ease, transform .25s ease, border-color .25s ease; }
+.sf-ico svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sf-ico svg .dot { fill: #fff; stroke: none; }
+.sf-social a:hover .sf-ico, .sf-social a:focus-visible .sf-ico { background: var(--red); border-color: var(--red); transform: translateY(-2px); }
