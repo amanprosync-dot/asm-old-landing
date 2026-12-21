@@ -19,21 +19,29 @@
   document.getElementById("cal-grid").innerHTML = html;
 })();
 
-/* Registrant details: from the URL (?name=&email=&phone=) if present, else the
-   details saved by lead.js when the form was submitted. Shown only if found. */
+/* Customer details: from the URL (?name=&email=&phone=) if present, else the
+   details saved by lead.js when the form was submitted. Each one fills its own
+   block; anything missing leaves that block's default text. */
 (function () {
   "use strict";
   var q = new URLSearchParams(location.search);
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem("prosync_registrant")) || {}; } catch (e) {}
-  var d = {
-    name: q.get("name") || saved.name || "",
-    email: q.get("email") || saved.email || "",
-    phone: q.get("contact") || q.get("phone") || saved.phone || ""
-  };
-  if (!d.name && !d.email && !d.phone) return;
-  ["name", "email", "phone"].forEach(function (k) {
-    document.getElementById("reg-" + k).textContent = d[k] || "-";
-  });
-  document.getElementById("ty-reg").hidden = false;
+  var name = q.get("name") || saved.name || "";
+  var email = q.get("email") || saved.email || "";
+  var phone = q.get("contact") || q.get("phone") || saved.phone || "";
+
+  function fill(id, before, value, after) {
+    var el = document.getElementById(id);
+    if (!el || !value) return;
+    var b = document.createElement("b");
+    b.textContent = value;
+    el.textContent = before;
+    el.appendChild(b);
+    if (after) el.appendChild(document.createTextNode(after));
+  }
+
+  if (name) document.getElementById("reg-name").textContent = name;
+  fill("reg-email-line", "Workshop details will be sent to ", email, "");
+  fill("reg-phone-line", "You'll receive the details on WhatsApp at +91 ", phone, "");
 })();
