@@ -19,12 +19,14 @@
   document.getElementById("cal-grid").innerHTML = html;
 })();
 
-/* Customer details: from the URL (?name=&email=&phone=) if present, else the
-   details saved by lead.js when the form was submitted. Each one fills its own
-   block; anything missing leaves that block's default text. */
+/* Customer details, shown only after payment. Razorpay adds razorpay_payment_id
+   and razorpay_payment_link_status=paid to the callback URL; without both, the
+   page keeps its generic text. Details come from the URL (?name=&email=&phone=)
+   if present, else from what lead.js saved when the form was submitted. */
 (function () {
   "use strict";
   var q = new URLSearchParams(location.search);
+  if (!q.get("razorpay_payment_id") || q.get("razorpay_payment_link_status") !== "paid") return;
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem("prosync_registrant")) || {}; } catch (e) {}
   var name = q.get("name") || saved.name || "";
