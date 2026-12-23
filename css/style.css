@@ -599,3 +599,5 @@ body:has(> .site-footer) { padding-bottom: 0; }
 .car-next { right: -14px; }
 @media (max-width: 900px) { .car-track .life-fig { flex-basis: calc((100% - 24px) / 2); } }
 @media (max-width: 600px) { .car-track { gap: 12px; } .car-track .life-fig { flex-basis: 100%; } .car-btn { width: 38px; height: 38px; } .car-prev { left: 4px; } .car-next { right: 4px; } }
+.car-track { align-items: center; }
+.car-track .life-fig img { aspect-ratio: auto; height: auto; object-fit: contain; display: block; }
