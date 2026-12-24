@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#1b2a3a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="36" y="14" width="106" height="150" rx="7" fill="#fff"/>
+<path d="M36 22a8 8 0 0 1 8-8h90a8 8 0 0 1 8 8v26H36z" fill="#e0262d"/>
+<text x="89" y="39" font-size="17" fill="#fff" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" stroke="none">INVOICE</text>
+<path d="M50 70h40M104 70h26M50 90h40M104 90h26M50 110h40M104 110h26" stroke-width="5"/>
+<path d="M50 128h80" stroke-width="4"/>
+<text x="56" y="152" font-size="16" fill="#e0262d" font-family="Arial,Helvetica,sans-serif" font-weight="800" stroke="none">TOTAL</text>
+<circle cx="152" cy="148" r="27" fill="#2eaa5b"/>
+<path d="M139 148l9 10 17-21" stroke="#fff" stroke-width="8"/>
+</svg>

@@ -154,7 +154,7 @@
   }
 
   document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("a.btn");
+    var a = e.target.closest && e.target.closest("a.btn, a.nav-cta");
     if (!a || a.classList.contains("closed")) return;
     if (a.getAttribute("href") !== PAYMENT_URL) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
