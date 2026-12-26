@@ -7,7 +7,7 @@
  *      Execute as: Me
  *      Who has access: Anyone
  * 3. Authorize when asked, then copy the Web app URL (ends in /exec).
- * 4. Paste that URL into LEAD_ENDPOINT at the top of js/lead.js.
+ * 4. Paste that URL into LEAD_ENDPOINT at the top of js/home.js.
  * After you change this script, use Deploy > Manage deployments > Edit > New version.
  */
 

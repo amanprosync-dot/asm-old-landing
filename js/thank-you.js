@@ -1,4 +1,7 @@
-/* Draws the month calendar for the next session (uses SESSION from session.js). */
+/* thank-you.html: session calendar, customer details and purchase conversion.
+   Needs common.js to be loaded first. */
+
+/* Draws the month calendar for the next session (uses SESSION from common.js). */
 (function () {
   "use strict";
   if (!window.SESSION) return;
@@ -22,7 +25,7 @@
 /* Customer details, shown only after payment. Razorpay adds razorpay_payment_id
    and razorpay_payment_link_status=paid to the callback URL; without both, the
    page keeps its generic text. Details come from the URL (?name=&email=&phone=)
-   if present, else from what lead.js saved when the form was submitted. */
+   if present, else from what home.js saved when the form was submitted. */
 (function () {
   "use strict";
   var q = new URLSearchParams(location.search);
@@ -46,4 +49,26 @@
   if (name) document.getElementById("reg-name").textContent = name;
   fill("reg-email-line", "Workshop details will be sent to ", email, "");
   fill("reg-phone-line", "You'll receive the details on WhatsApp at +91 ", phone, "");
+})();
+
+/* Google Ads purchase conversion. Uses gtag from common.js. */
+(function () {
+  "use strict";
+
+  // From Google Ads > Goals > Conversions, for example "AW-10822133412/AbC123".
+  // No conversion is sent while this is empty.
+  var SEND_TO = "";
+
+  // Razorpay payment links add razorpay_payment_id and razorpay_payment_link_status
+  // to the callback URL (set the callback URL to thank-you.html in the Razorpay dashboard).
+  var params = new URLSearchParams(location.search);
+  var paymentId = params.get("razorpay_payment_id");
+  if (!SEND_TO || !window.gtag || !paymentId || params.get("razorpay_payment_link_status") !== "paid") return;
+
+  window.gtag("event", "conversion", {
+    send_to: SEND_TO,
+    value: 195,
+    currency: "INR",
+    transaction_id: paymentId // stops a reload counting twice
+  });
 })();

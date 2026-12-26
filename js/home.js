@@ -1,3 +1,6 @@
+/* index.html: lead form, registration countdown, FAQ and photo carousel.
+   Needs common.js to be loaded first. */
+
 /* Lead capture: every "Reserve Seat" button opens a short form.
    The lead is saved first, then the visitor goes to the Razorpay payment page. */
 (function () {
@@ -160,5 +163,146 @@
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     e.preventDefault();
     open();
+  });
+})();
+
+/* Registration countdown on index.html.
+   Counts down to the next Saturday 11AM IST, then restarts for the following
+   Saturday and updates every session date on the page (see common.js). */
+(function () {
+  "use strict";
+
+  var S = window.SESSION;
+  var end = S.nextStart(Date.now());
+
+  function pad(n) { return String(n).padStart(2, "0"); }
+
+  function tick() {
+    var now = Date.now();
+    if (now >= end) {
+      end = S.nextStart(now);
+      S.apply(end);
+    }
+    var left = Math.max(0, Math.ceil((end - now) / 1000));
+    var v = { days: Math.floor(left / 86400), hours: Math.floor(left / 3600) % 24, minutes: Math.floor(left / 60) % 60, seconds: left % 60 };
+    document.querySelectorAll("[data-countdown]").forEach(function (box) {
+      Object.keys(v).forEach(function (unit) {
+        var el = box.querySelector('[data-unit="' + unit + '"]');
+        if (el) el.textContent = pad(v[unit]);
+      });
+    });
+  }
+
+  setInterval(tick, 1000);
+  tick();
+})();
+
+/* FAQ: accordion (one answer open at a time) and "Load more" for questions 6+. */
+(function () {
+  "use strict";
+
+  // ----- ACCORDION -----
+  var items = Array.prototype.slice.call(document.querySelectorAll(".faq"));
+
+  items.forEach(function (item, i) {
+    var q = item.querySelector("h3");
+    if (!q) return;
+
+    // Wrap everything after the question in a collapsible answer panel.
+    var panel = document.createElement("div");
+    var inner = document.createElement("div");
+    panel.className = "faq-a";
+    panel.id = "faq-a-" + i;
+    inner.className = "faq-a-inner";
+    while (q.nextSibling) inner.appendChild(q.nextSibling);
+    panel.appendChild(inner);
+    item.appendChild(panel);
+
+    q.setAttribute("role", "button");
+    q.setAttribute("tabindex", "0");
+    q.setAttribute("aria-expanded", "false");
+    q.setAttribute("aria-controls", panel.id);
+    panel.inert = true;
+  });
+
+  function setOpen(item, open) {
+    var q = item.querySelector("h3");
+    var panel = item.querySelector(".faq-a");
+    if (!q || !panel) return;
+    item.classList.toggle("open", open);
+    q.setAttribute("aria-expanded", String(open));
+    panel.inert = !open;
+  }
+
+  function toggle(item) {
+    var willOpen = !item.classList.contains("open");
+    items.forEach(function (other) { if (other !== item) setOpen(other, false); });
+    setOpen(item, willOpen);
+  }
+
+  items.forEach(function (item) {
+    var q = item.querySelector("h3");
+    if (!q) return;
+    q.addEventListener("click", function () { toggle(item); });
+    q.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(item); }
+    });
+  });
+
+  // ----- LOAD MORE -----
+
+  var more = document.getElementById("faq-more");
+  var btn = document.querySelector(".faq-toggle");
+  if (!more || !btn) return;
+
+  // Hidden items must not be reachable with the keyboard while collapsed.
+  more.inert = true;
+  var settle;
+
+  btn.addEventListener("click", function () {
+    var open = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!open));
+    btn.textContent = open ? "Load more questions" : "Show fewer questions";
+    more.classList.toggle("open", !open);
+    // Once fully open, stop clipping so card shadows and hover lift show in full.
+    clearTimeout(settle);
+    more.classList.remove("settled");
+    if (!open) settle = setTimeout(function () { more.classList.add("settled"); }, 520);
+    more.inert = open;
+    more.setAttribute("aria-hidden", String(open));
+    if (open) items.forEach(function (item) { setOpen(item, false); });
+    if (open) {
+      // Bring the button back into view after collapsing a long list.
+      var top = btn.getBoundingClientRect().top;
+      if (top < 0) btn.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  });
+})();
+
+(function () {
+  document.querySelectorAll("[data-carousel]").forEach(function (car) {
+    var track = car.querySelector(".car-track");
+    var slides = track.children;
+    var timer;
+    function step() {
+      var w = slides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+      return w;
+    }
+    function go(dir) {
+      var max = track.scrollWidth - track.clientWidth;
+      if (dir > 0 && track.scrollLeft >= max - 4) track.scrollTo({ left: 0 });
+      else if (dir < 0 && track.scrollLeft <= 4) track.scrollTo({ left: max });
+      else track.scrollBy({ left: dir * step() });
+    }
+    car.querySelector(".car-prev").addEventListener("click", function () { go(-1); restart(); });
+    car.querySelector(".car-next").addEventListener("click", function () { go(1); restart(); });
+    function start() { timer = setInterval(function () { go(1); }, 2000); }
+    function stop() { clearInterval(timer); }
+    function restart() { stop(); start(); }
+    car.addEventListener("mouseenter", stop);
+    car.addEventListener("mouseleave", start);
+    car.addEventListener("touchstart", stop, { passive: true });
+    car.addEventListener("touchend", restart, { passive: true });
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) start();
   });
 })();

@@ -205,7 +205,7 @@ ul { list-style: none; }
 
 /* ---------- Google Ads compliance additions ---------- */
 .notice { padding: 8px 15px; text-align: center; font-size: 13px; background: #fff; }
-.hero-person img { width: 100%; border-radius: 6px; }
+.hero-person img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 70% center; border-radius: 6px; }
 .hero-person p { margin-top: 10px; }
 .hero-price { margin-top: 16px; font-size: 18px; }
 .terms { margin-top: 16px; font-size: 13px; line-height: 20px; }
@@ -439,7 +439,7 @@ body { padding-bottom: 86px; }
 .t2-title { top: 9%; padding: 1.8cqw 2cqw; }
 .t2-host { bottom: 9%; font-size: 2.1cqw; }
 
-/* Lead capture popup (js/lead.js) */
+/* Lead capture popup (js/home.js) */
 .lead-open { overflow: hidden; }
 .lead-overlay { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, .65); overflow-y: auto; }
 .lead-overlay[hidden] { display: none; }
@@ -613,7 +613,7 @@ body:has(> .site-footer) { padding-bottom: 0; }
 @media (max-width: 600px) { .why .card-icon::before { width: 84px; height: 84px; } .why .card-icon img { width: 64px; height: 64px; } }
 
 /* ---------- Navbar ---------- */
-.nav { position: sticky; top: 0; z-index: 60; background: linear-gradient(90deg, #14040a 0%, #3a0a14 50%, #14040a 100%); border-bottom: 3px solid transparent; border-image: linear-gradient(90deg, #e0262d, #ffc233, #e0262d) 1; box-shadow: 0 4px 18px rgba(0, 0, 0, .5); }
+.nav { position: relative; z-index: 60; background: linear-gradient(90deg, #14040a 0%, #3a0a14 50%, #14040a 100%); border-bottom: 3px solid transparent; border-image: linear-gradient(90deg, #e0262d, #ffc233, #e0262d) 1; box-shadow: 0 4px 18px rgba(0, 0, 0, .5); }
 .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1362px; margin: 0 auto; padding: 10px 24px; }
 .nav-brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font: 600 22px/1 var(--oswald); letter-spacing: .5px; }
 .nav-brand img { width: 52px; height: 52px; border-radius: 10px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .85), 0 4px 10px rgba(0, 0, 0, .4); object-fit: contain; }
