@@ -11,7 +11,10 @@
   // It gets a form-encoded POST: name, email, phone, page.
   // WHILE THIS IS EMPTY, LEADS ARE NOT SAVED ANYWHERE.
   var LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbxTEWt1GK3ovZPe6731KSFNXcKpXej2sUZEiUJx60xRNfyRktoqlLJTBiGnhLTRu38T/exec";
-  var PAYMENT_URL = "https://rzp.io/rzp/NMUfS4Eg";
+  var PAYMENT_URL = "https://rzp.io/rzp/NMUfS4Eg"; // the link on the page's buttons
+  // The page that short link opens. rzp.io drops the details when it redirects, so
+  // the form sends people here directly. If the short link changes, change this too.
+  var PAYMENT_PAGE = "https://pages.razorpay.com/pl_U75DSv9weqKpgv/view";
   // --------------------
 
   var overlay, form, submitBtn, lastFocus;
@@ -152,11 +155,11 @@
     if (window.fbq) window.fbq("track", "Lead");
     if (window.gtag) window.gtag("event", "generate_lead");
 
-    // Razorpay payment links accept these as prefill query parameters.
-    var url = new URL(PAYMENT_URL);
+    // Prefill: the parameter names must match the field names on the Razorpay page.
+    var url = new URL(PAYMENT_PAGE);
     url.searchParams.set("name", name);
     url.searchParams.set("email", email);
-    url.searchParams.set("contact", phone);
+    url.searchParams.set("phone", phone);
     // Give the CRM up to 3 seconds before leaving; anything undelivered is retried later.
     function pay() { location.href = url.toString(); }
     function after(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
