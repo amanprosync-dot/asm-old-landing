@@ -8,7 +8,7 @@
 
   // ----- SETTINGS -----
   // URL that receives each lead (Google Apps Script web app or CRM webhook).
-  // It gets a form-encoded POST: name, email, phone, page.
+  // It gets a form-encoded POST: name, email, phone, page, consent record and more.
   // WHILE THIS IS EMPTY, LEADS ARE NOT SAVED ANYWHERE.
   var LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbxTEWt1GK3ovZPe6731KSFNXcKpXej2sUZEiUJx60xRNfyRktoqlLJTBiGnhLTRu38T/exec";
   var PAYMENT_URL = "https://rzp.io/rzp/NMUfS4Eg"; // the link on the page's buttons
@@ -16,6 +16,9 @@
   // the form sends people here directly. If the short link changes, change this too.
   var PAYMENT_PAGE = "https://pages.razorpay.com/pl_U75DSv9weqKpgv/view";
   // --------------------
+
+  // Change this whenever the wording of the form's checkboxes or the privacy policy changes.
+  var NOTICE_VERSION = "2026-12-28-short";
 
   var overlay, form, submitBtn, lastFocus;
 
@@ -30,9 +33,10 @@
     var hasNew = KEYS.some(function (k) { return params.get(k); });
     var saved = null;
     try { saved = JSON.parse(localStorage.getItem(STORE)); } catch (e) {}
-    if (saved && !hasNew) return saved;
+    // Remembered for 90 days.
+    if (saved && !hasNew && Date.now() - saved.at < 90 * 86400000) return saved;
 
-    var a = { referrer: document.referrer || "", landing: location.href };
+    var a = { referrer: document.referrer || "", landing: location.href, at: Date.now() };
     KEYS.forEach(function (k) { a[k] = params.get(k) || ""; });
     try { localStorage.setItem(STORE, JSON.stringify(a)); } catch (e) {}
     return a;
@@ -44,7 +48,7 @@
     overlay.className = "lead-overlay";
     overlay.hidden = true;
     overlay.innerHTML =
-      '<div class="lead-box" role="dialog" aria-modal="true" aria-labelledby="lead-title">' +
+      '<div class="lead-box" data-clarity-mask="True" role="dialog" aria-modal="true" aria-labelledby="lead-title">' +
         '<button type="button" class="lead-close" aria-label="Close">&times;</button>' +
         '<h2 id="lead-title">Reserve Your Seat</h2>' +
         '<p class="lead-sub">Enter your details. Joining info is sent here after payment (₹195).</p>' +
@@ -52,7 +56,10 @@
           '<label>Full name<input name="name" type="text" autocomplete="name" required><span class="field-error" data-for="name" hidden></span></label>' +
           '<label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required><span class="field-error" data-for="email" hidden></span></label>' +
           '<label>Phone number<input name="phone" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number" required><span class="field-error" data-for="phone" hidden></span></label>' +
-          '<p class="lead-note">By continuing you agree to our <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>' +
+          '<p class="lead-note">We use your details and how you found us to register you, take payment and send joining info. <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy, withdrawal and complaints</a></p>' +
+          '<label class="lead-check"><input name="consent" type="checkbox" checked required><span>I am 18 or older and I agree to my details being used for this registration.</span></label>' +
+          '<span class="field-error" data-for="consent" hidden></span>' +
+          '<label class="lead-check"><input name="marketing" type="checkbox" checked><span>Optional: send me news about future webinars, programs and offers by email, SMS, WhatsApp or call.</span></label>' +
           '<button type="submit" class="btn lead-submit"><span class="btn-main">Continue to Payment</span></button>' +
         '</form>' +
       '</div>';
@@ -70,7 +77,7 @@
       this.value = this.value.replace(/\D/g, "").slice(0, 10);
     });
     // Clear a field's error as soon as the visitor edits it.
-    ["name", "email", "phone"].forEach(function (n) {
+    ["name", "email", "phone", "consent"].forEach(function (n) {
       form.elements[n].addEventListener("input", function () { setError(n, ""); });
     });
   }
@@ -112,13 +119,22 @@
     if (!phone) errors.phone = "Phone number is required.";
     else if (!/^\d{10}$/.test(phone)) errors.phone = "Phone number must be exactly 10 digits.";
 
+    if (!f.consent.checked) errors.consent = "Please tick this box to register.";
+
     // Show every problem at once, then focus the first one.
     var first = null;
-    ["name", "email", "phone"].forEach(function (n) {
+    ["name", "email", "phone", "consent"].forEach(function (n) {
       setError(n, errors[n] || "");
       if (errors[n] && !first) first = f[n];
     });
     if (first) { first.focus(); return; }
+
+    var record = {
+      consent_version: NOTICE_VERSION,
+      consent_at: new Date().toISOString(),
+      adult_confirmed: "Yes",
+      marketing_consent: f.marketing.checked ? "Yes" : "No"
+    };
 
     var data = new URLSearchParams({
       name: name,
@@ -133,6 +149,7 @@
       user_agent: navigator.userAgent
     });
     KEYS.forEach(function (k) { data.set(k, attribution[k] || ""); });
+    Object.keys(record).forEach(function (k) { data.set(k, record[k]); });
 
     submitBtn.disabled = true;
     submitBtn.querySelector(".btn-main").textContent = "Redirecting to payment...";
@@ -146,9 +163,9 @@
     }
 
     // Kept so thank-you.html can show who registered after payment.
-    try { localStorage.setItem("prosync_registrant", JSON.stringify({ name: name, email: email, phone: phone })); } catch (e) {}
+    try { localStorage.setItem("prosync_registrant", JSON.stringify({ name: name, email: email, phone: phone, at: Date.now() })); } catch (e) {}
 
-    var lead = { name: name, email: email, phone: phone, landing: attribution.landing, referrer: attribution.referrer };
+    var lead = { name: name, email: email, phone: phone, landing: attribution.landing, referrer: attribution.referrer, fields: record };
     KEYS.forEach(function (k) { if (attribution[k]) lead[k] = attribution[k]; });
     var toCRM = window.sendToCRM && window.sendToCRM(lead);
 

@@ -451,6 +451,8 @@ body { padding-bottom: 86px; }
 .lead-box input[type="text"], .lead-box input[type="email"], .lead-box input[type="tel"] { display: block; width: 100%; margin-top: 4px; padding: 11px 12px; border: 1px solid #bbb; border-radius: 6px; font: 400 16px var(--opensans); box-sizing: border-box; }
 .lead-box input:focus-visible { outline: 3px solid #ffc107; outline-offset: 1px; }
 .lead-note { margin: 0 0 12px; font-size: 12px; color: #555; }
+.lead-box label.lead-check { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; font-size: 13px; font-weight: 400; line-height: 1.45; }
+.lead-check input { flex: none; width: 16px; height: 16px; margin-top: 2px; }
 .lead-box .field-error { display: block; margin-top: 4px; color: var(--red); font-size: 13px; font-weight: 600; }
 .lead-box .lead-submit { width: 100%; min-width: 0; margin: 8px 0 0; cursor: pointer; }
 .lead-submit:disabled { opacity: .7; cursor: wait; }

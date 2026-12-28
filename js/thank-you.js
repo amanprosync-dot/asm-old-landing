@@ -28,7 +28,7 @@
    if present, else from what home.js saved when the form was submitted. */
 (function () {
   "use strict";
-  var q = new URLSearchParams(location.search);
+  var q = window.PAGE_PARAMS || new URLSearchParams(location.search);
   if (!q.get("razorpay_payment_id") || q.get("razorpay_payment_link_status") !== "paid") return;
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem("prosync_registrant")) || {}; } catch (e) {}
@@ -51,7 +51,7 @@
   fill("reg-phone-line", "You'll receive the details on WhatsApp at +91 ", phone, "");
 })();
 
-/* Google Ads purchase conversion. Uses gtag from common.js. */
+/* Google Ads purchase conversion. Sent only if the visitor allowed advertising tools. */
 (function () {
   "use strict";
 
@@ -63,12 +63,14 @@
   // to the callback URL (set the callback URL to thank-you.html in the Razorpay dashboard).
   var params = new URLSearchParams(location.search);
   var paymentId = params.get("razorpay_payment_id");
-  if (!SEND_TO || !window.gtag || !paymentId || params.get("razorpay_payment_link_status") !== "paid") return;
+  if (!SEND_TO || !window.whenAdsAllowed || !paymentId || params.get("razorpay_payment_link_status") !== "paid") return;
 
-  window.gtag("event", "conversion", {
-    send_to: SEND_TO,
-    value: 195,
-    currency: "INR",
-    transaction_id: paymentId // stops a reload counting twice
+  window.whenAdsAllowed(function () {
+    window.gtag("event", "conversion", {
+      send_to: SEND_TO,
+      value: 195,
+      currency: "INR",
+      transaction_id: paymentId // stops a reload counting twice
+    });
   });
 })();

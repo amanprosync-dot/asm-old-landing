@@ -18,7 +18,8 @@ var HEADERS = [
   "Submission ID", "Date", "Time (IST)", "Timestamp (ISO)", "Name", "Email", "Phone",
   "UTM Source", "UTM Medium", "UTM Campaign", "UTM Term", "UTM Content",
   "Channel (derived)", "gclid", "gbraid", "wbraid", "fbclid",
-  "Referrer", "Landing URL", "Page", "Device", "Screen", "Language", "User Agent"
+  "Referrer", "Landing URL", "Page", "Device", "Screen", "Language", "User Agent",
+  "Consent Version", "Consent Given At", "18+ Confirmed", "Marketing Consent"
 ];
 
 function doPost(e) {
@@ -53,7 +54,11 @@ function doPost(e) {
       clean_(p.device),
       clean_(p.screen),
       clean_(p.language),
-      clean_(p.user_agent)
+      clean_(p.user_agent),
+      clean_(p.consent_version),
+      clean_(p.consent_at),
+      clean_(p.adult_confirmed),
+      clean_(p.marketing_consent)
     ];
 
     sheet.appendRow(row);
@@ -81,6 +86,13 @@ function getSheet_() {
     sheet.setFrozenRows(1);
     // Keep phone numbers as text so nothing is trimmed or converted.
     sheet.getRange(2, 7, sheet.getMaxRows() - 1, 1).setNumberFormat("@");
+  }
+
+  // A sheet made by an older version of this script gets the new column titles.
+  var filled = sheet.getLastColumn();
+  if (filled < HEADERS.length) {
+    sheet.getRange(1, filled + 1, 1, HEADERS.length - filled)
+      .setValues([HEADERS.slice(filled)]).setFontWeight("bold").setBackground("#f3f3f3");
   }
   return sheet;
 }

@@ -1,4 +1,5 @@
-/* Loaded on index.html and thank-you.html: session dates, tracking tags, CRM retry. */
+/* Loaded on every page: session dates, consent and tracking tags, CRM retry.
+   The legal pages load it too. */
 
 /* Weekly session: every Saturday, 11AM-2PM IST.
    Works out the next session from the current time (in IST, whatever the
@@ -58,18 +59,50 @@
   }
 })();
 
-/* Tracking IDs copied from the current live page.
-   They load only on prosyncedu.com addresses, so local testing
-   never sends page views to your ad accounts. */
+/* Personal details and consent.
+   No analytics or advertising tool loads until the visitor allows it. */
 (function () {
   "use strict";
 
+  // Keep name, email and phone out of the address bar before any tool can read it.
+  window.PAGE_PARAMS = new URLSearchParams(location.search);
+  var clean = new URLSearchParams(location.search);
+  var found = false;
+  ["name", "email", "phone", "contact"].forEach(function (k) {
+    if (clean.has(k)) { clean.delete(k); found = true; }
+  });
+  if (found) {
+    var rest = clean.toString();
+    history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
+  }
+
+  // Details saved for the thank-you page are removed after 24 hours.
+  try {
+    var saved = JSON.parse(localStorage.getItem("prosync_registrant"));
+    if (saved && !(Date.now() - saved.at < 86400000)) localStorage.removeItem("prosync_registrant");
+  } catch (e) {}
+
+  // Tracking IDs copied from the current live page.
+  // They load only on prosyncedu.com addresses, so local testing
+  // never sends page views to your ad accounts.
+  var GTM_ID = "";                    // for example "GTM-XXXXXXX". Do not also paste the GTM snippet into the pages.
   var META_PIXEL_ID = "646865766429889";
   var GOOGLE_ADS_ID = "AW-10822133412";
   var CLARITY_ID = "z04wazd8ie";
 
+  var STORE = "prosync_consent";
+  var VERSION = 1;                    // raise this when a new tool or purpose is added, to ask again
   var host = location.hostname;
-  if (host !== "prosyncedu.com" && !host.endsWith(".prosyncedu.com")) return;
+  var live = host === "prosyncedu.com" || host.endsWith(".prosyncedu.com");
+  var loaded = {};
+  var waiting = [];
+
+  function read() {
+    try {
+      var c = JSON.parse(localStorage.getItem(STORE));
+      return c && c.v === VERSION ? c : null;
+    } catch (e) { return null; }
+  }
 
   function load(src) {
     var s = document.createElement("script");
@@ -78,33 +111,133 @@
     document.head.appendChild(s);
   }
 
-  // Meta Pixel
-  if (!window.fbq) {
-    var fbq = window.fbq = function () {
-      fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments);
-    };
-    window._fbq = fbq;
-    fbq.push = fbq;
-    fbq.loaded = true;
-    fbq.version = "2.0";
-    fbq.queue = [];
-    load("https://connect.facebook.net/en_US/fbevents.js");
-  }
-  window.fbq("init", META_PIXEL_ID);
-  window.fbq("track", "PageView");
-
-  // Google Ads
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { window.dataLayer.push(arguments); };
-  window.gtag("js", new Date());
-  window.gtag("config", GOOGLE_ADS_ID);
-  load("https://www.googletagmanager.com/gtag/js?id=" + GOOGLE_ADS_ID);
+  function gtag() { window.dataLayer.push(arguments); }
 
-  // Microsoft Clarity
-  window.clarity = window.clarity || function () {
-    (window.clarity.q = window.clarity.q || []).push(arguments);
-  };
-  load("https://www.clarity.ms/tag/" + CLARITY_ID);
+  function consentState(c) {
+    var ads = c.ads ? "granted" : "denied";
+    return { ad_storage: ads, ad_user_data: ads, ad_personalization: ads, analytics_storage: c.analytics ? "granted" : "denied" };
+  }
+
+  function apply(c) {
+    if (!live || !(c.ads || c.analytics)) return;
+
+    if (!loaded.google) {
+      loaded.google = true;
+      gtag("consent", "default", consentState(c));
+      // Google Tag Manager. Tags inside it must have consent checks switched on.
+      if (GTM_ID) {
+        window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+        load("https://www.googletagmanager.com/gtm.js?id=" + GTM_ID);
+      }
+    }
+
+    if (c.ads && !loaded.ads) {
+      loaded.ads = true;
+
+      // Meta Pixel
+      if (!window.fbq) {
+        var fbq = window.fbq = function () {
+          fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments);
+        };
+        window._fbq = fbq;
+        fbq.push = fbq;
+        fbq.loaded = true;
+        fbq.version = "2.0";
+        fbq.queue = [];
+        load("https://connect.facebook.net/en_US/fbevents.js");
+      }
+      window.fbq("init", META_PIXEL_ID);
+      window.fbq("track", "PageView");
+
+      // Google Ads
+      window.gtag = gtag;
+      gtag("js", new Date());
+      gtag("config", GOOGLE_ADS_ID);
+      load("https://www.googletagmanager.com/gtag/js?id=" + GOOGLE_ADS_ID);
+      waiting.splice(0).forEach(function (fn) { fn(); });
+    }
+
+    if (c.analytics && !loaded.analytics) {
+      loaded.analytics = true;
+      // Microsoft Clarity
+      window.clarity = window.clarity || function () {
+        (window.clarity.q = window.clarity.q || []).push(arguments);
+      };
+      load("https://www.clarity.ms/tag/" + CLARITY_ID);
+    }
+  }
+
+  // Runs fn once advertising tags are available (now, or after the visitor allows them).
+  window.whenAdsAllowed = function (fn) { loaded.ads ? fn() : waiting.push(fn); };
+
+  function clearCookies() {
+    var domains = ["", host, "." + host.split(".").slice(-2).join(".")];
+    document.cookie.split(";").forEach(function (part) {
+      var name = part.split("=")[0].trim();
+      if (!/^(_ga|_gid|_gat|_gcl|_fbp|_fbc|_clck|_clsk)/.test(name)) return;
+      domains.forEach(function (d) {
+        document.cookie = name + "=; Max-Age=0; path=/" + (d ? "; domain=" + d : "");
+      });
+    });
+  }
+
+  var banner;
+
+  function choose(analytics, ads) {
+    var before = read();
+    var c = { v: VERSION, analytics: analytics, ads: ads, at: new Date().toISOString() };
+    try { localStorage.setItem(STORE, JSON.stringify(c)); } catch (e) {}
+    banner.hidden = true;
+    // Something was switched off: reload so tools already running stop.
+    if ((loaded.analytics && !analytics) || (loaded.ads && !ads)) {
+      clearCookies();
+      location.reload();
+      return;
+    }
+    if (loaded.google) gtag("consent", "update", consentState(c));
+    apply(c);
+  }
+
+  function show() {
+    if (!banner) {
+      banner = document.createElement("div");
+      banner.className = "consent";
+      banner.setAttribute("role", "dialog");
+      banner.setAttribute("aria-label", "Cookie choices");
+      banner.innerHTML =
+        '<p><b>Your privacy choices.</b> With your permission we use cookies and similar tools to see how this site is used and to measure our ads. You can register without allowing them. <a href="privacy.html#cookies">Details</a></p>' +
+        '<div class="consent-options">' +
+          '<label><input type="checkbox" name="analytics"> Analytics (Microsoft Clarity, which records how you use the page)</label>' +
+          '<label><input type="checkbox" name="ads"> Advertising (Meta Pixel, Google Ads)</label>' +
+        '</div>' +
+        '<div class="consent-actions">' +
+          '<button type="button" data-choice="none">Reject all</button>' +
+          '<button type="button" data-choice="some">Save choices</button>' +
+          '<button type="button" data-choice="all">Accept all</button>' +
+        '</div>';
+      banner.addEventListener("click", function (e) {
+        var choice = e.target.getAttribute("data-choice");
+        if (!choice) return;
+        if (choice === "all") choose(true, true);
+        else if (choice === "none") choose(false, false);
+        else choose(banner.querySelector('[name="analytics"]').checked, banner.querySelector('[name="ads"]').checked);
+      });
+      document.body.appendChild(banner);
+    }
+    var c = read() || {};
+    banner.querySelector('[name="analytics"]').checked = !!c.analytics;
+    banner.querySelector('[name="ads"]').checked = !!c.ads;
+    banner.hidden = false;
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("[data-cookie-settings]")) show();
+  });
+
+  var current = read();
+  if (current) apply(current);
+  else show();
 })();
 
 /* ProSync CRM: connect.js (in <head>) delivers the entries. This keeps retrying while the
