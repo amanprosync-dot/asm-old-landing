@@ -45,7 +45,7 @@
         '<button type="button" class="lead-close" aria-label="Close">&times;</button>' +
         '<h2 id="lead-title">Reserve Your Seat</h2>' +
         '<p class="lead-sub">Enter your details. Joining info is sent here after payment (₹195).</p>' +
-        '<form novalidate>' +
+        '<form novalidate data-crm="off">' +
           '<label>Full name<input name="name" type="text" autocomplete="name" required><span class="field-error" data-for="name" hidden></span></label>' +
           '<label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required><span class="field-error" data-for="email" hidden></span></label>' +
           '<label>Phone number<input name="phone" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number" required><span class="field-error" data-for="phone" hidden></span></label>' +
@@ -145,6 +145,10 @@
     // Kept so thank-you.html can show who registered after payment.
     try { localStorage.setItem("prosync_registrant", JSON.stringify({ name: name, email: email, phone: phone })); } catch (e) {}
 
+    var lead = { name: name, email: email, phone: phone, landing: attribution.landing, referrer: attribution.referrer };
+    KEYS.forEach(function (k) { if (attribution[k]) lead[k] = attribution[k]; });
+    var toCRM = window.sendToCRM && window.sendToCRM(lead);
+
     if (window.fbq) window.fbq("track", "Lead");
     if (window.gtag) window.gtag("event", "generate_lead");
 
@@ -153,7 +157,10 @@
     url.searchParams.set("name", name);
     url.searchParams.set("email", email);
     url.searchParams.set("contact", phone);
-    setTimeout(function () { location.href = url.toString(); }, 250);
+    // Give the CRM up to 3 seconds before leaving; anything undelivered is retried later.
+    function pay() { location.href = url.toString(); }
+    function after(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+    Promise.race([Promise.all([toCRM, after(250)]), after(3000)]).then(pay, pay);
   }
 
   document.addEventListener("click", function (e) {

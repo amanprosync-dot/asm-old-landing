@@ -1,4 +1,4 @@
-/* Loaded on index.html and thank-you.html: session dates, then tracking tags. */
+/* Loaded on index.html and thank-you.html: session dates, tracking tags, CRM retry. */
 
 /* Weekly session: every Saturday, 11AM-2PM IST.
    Works out the next session from the current time (in IST, whatever the
@@ -105,4 +105,76 @@
     (window.clarity.q = window.clarity.q || []).push(arguments);
   };
   load("https://www.clarity.ms/tag/" + CLARITY_ID);
+})();
+
+/* ProSync CRM: connect.js (in <head>) delivers the entries. This keeps retrying while the
+   page is open if the CRM can't be reached, including when connect.js itself didn't load. */
+(function () {
+  "use strict";
+
+  var QUEUE = "prosync_connect_waiting"; // undelivered entries; connect.js reads the same list
+  var KEEP = 86400000;                   // connect.js drops entries after 24 hours
+  var tag = document.querySelector('script[src*="/connect.js"]');
+  var delay = 5000, timer = 0, busy = false;
+
+  function queued() {
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem(QUEUE)) || []; } catch (e) {}
+    return list.filter(function (item) { return Date.now() - item.submittedAt < KEEP; });
+  }
+
+  function schedule(ms) {
+    if (!timer && !busy) timer = setTimeout(retry, ms || delay);
+  }
+
+  function next(ms) {
+    busy = false;
+    if (!window.ProSyncConnect || queued().length) schedule(ms);
+  }
+
+  function backOff() { delay = Math.min(delay * 2, 60000); }
+
+  function retry() {
+    timer = 0;
+    busy = true;
+    if (!window.ProSyncConnect) {
+      var script = document.createElement("script");
+      script.src = tag.getAttribute("src");
+      script.setAttribute("data-bot-check", tag.getAttribute("data-bot-check") || "");
+      // Once loaded it sends the queue itself, so give it time before checking.
+      script.onload = function () { delay = 5000; next(30000); };
+      script.onerror = function () { script.remove(); backOff(); next(); };
+      document.head.appendChild(script);
+      return;
+    }
+    // Skip very new entries: their first attempt may still be on its way.
+    var due = queued().filter(function (item) { return Date.now() - item.submittedAt > 15000; });
+    Promise.all(due.map(window.ProSyncConnect.send)).then(function () {
+      if (due.length) backOff();
+      next();
+    });
+  }
+
+  // Sends one entry ({ name, email, phone, ... }). Resolves when the first attempt is over.
+  window.sendToCRM = function (entry) {
+    var body = Object.assign({ page: location.pathname, submittedAt: Date.now() }, entry);
+    delay = 5000;
+    if (window.ProSyncConnect) {
+      return window.ProSyncConnect.send(body).then(function () { if (queued().length) schedule(); });
+    }
+    // connect.js isn't here yet: keep the entry where it will find it.
+    var list = queued().filter(function (item) { return item.email !== body.email || item.phone !== body.phone; });
+    try { localStorage.setItem(QUEUE, JSON.stringify(list.concat([body]).slice(-5))); } catch (e) {}
+    schedule();
+    return Promise.resolve();
+  };
+
+  window.addEventListener("online", function () {
+    delay = 5000;
+    clearTimeout(timer);
+    timer = 0;
+    schedule(1000);
+  });
+
+  if (tag && (!window.ProSyncConnect || queued().length)) schedule();
 })();
