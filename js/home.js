@@ -22,7 +22,7 @@
   // ----- ATTRIBUTION -----
   // Remember how the visitor arrived (UTMs, ad click IDs, referrer, landing page)
   // so the lead can be traced to its source, even after they browse other pages.
-  var KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "gbraid", "wbraid", "fbclid"];
+  var KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_id", "utm_term", "utm_content", "gclid", "gbraid", "wbraid", "fbclid"];
   var STORE = "prosync_attribution";
 
   function captureAttribution() {
@@ -160,6 +160,8 @@
     url.searchParams.set("name", name);
     url.searchParams.set("email", email);
     url.searchParams.set("phone", phone);
+    // Campaign details the visitor arrived with (utm_source, gclid and so on).
+    KEYS.forEach(function (k) { if (attribution[k]) url.searchParams.set(k, attribution[k]); });
     // Give the CRM up to 3 seconds before leaving; anything undelivered is retried later.
     function pay() { location.href = url.toString(); }
     function after(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
