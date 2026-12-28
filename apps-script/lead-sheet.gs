@@ -11,7 +11,7 @@
  * After you change this script, use Deploy > Manage deployments > Edit > New version.
  */
 
-var SHEET_NAME = "Leads";
+var SHEET_NAME = "ASM Leads";
 var TIMEZONE = "Asia/Kolkata";
 
 var HEADERS = [
@@ -61,7 +61,14 @@ function doPost(e) {
       clean_(p.marketing_consent)
     ];
 
-    sheet.appendRow(row);
+    // Put each value under the column with the same title, whatever the order.
+    var values = {};
+    HEADERS.forEach(function (title, i) { values[title] = row[i]; });
+    var titles = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+    sheet.appendRow(titles.map(function (title) {
+      var key = String(title).trim();
+      return values.hasOwnProperty(key) ? values[key] : "";
+    }));
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
@@ -72,7 +79,7 @@ function doPost(e) {
 
 // Opening the URL in a browser is a quick check that the deployment works.
 function doGet() {
-  return json_({ ok: true, message: "Lead endpoint is live. Leads are sent with POST." });
+  return json_({ ok: true, sheet: SHEET_NAME, message: "Lead endpoint is live. Leads are sent with POST." });
 }
 
 function getSheet_() {
@@ -80,19 +87,19 @@ function getSheet_() {
   var sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
 
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(HEADERS);
-    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold").setBackground("#f3f3f3");
+  // Add any column titles the tab doesn't have yet, after the existing ones.
+  var width = sheet.getLastColumn();
+  var titles = width ? sheet.getRange(1, 1, 1, width).getValues()[0].map(function (t) { return String(t).trim(); }) : [];
+  var missing = HEADERS.filter(function (title) { return titles.indexOf(title) === -1; });
+  if (missing.length) {
+    var needed = width + missing.length - sheet.getMaxColumns();
+    if (needed > 0) sheet.insertColumnsAfter(sheet.getMaxColumns(), needed);
+    sheet.getRange(1, width + 1, 1, missing.length)
+      .setValues([missing]).setFontWeight("bold").setBackground("#f3f3f3");
     sheet.setFrozenRows(1);
     // Keep phone numbers as text so nothing is trimmed or converted.
-    sheet.getRange(2, 7, sheet.getMaxRows() - 1, 1).setNumberFormat("@");
-  }
-
-  // A sheet made by an older version of this script gets the new column titles.
-  var filled = sheet.getLastColumn();
-  if (filled < HEADERS.length) {
-    sheet.getRange(1, filled + 1, 1, HEADERS.length - filled)
-      .setValues([HEADERS.slice(filled)]).setFontWeight("bold").setBackground("#f3f3f3");
+    var phone = titles.concat(missing).indexOf("Phone") + 1;
+    sheet.getRange(2, phone, sheet.getMaxRows() - 1, 1).setNumberFormat("@");
   }
   return sheet;
 }
