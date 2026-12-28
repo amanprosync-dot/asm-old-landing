@@ -10,7 +10,7 @@
   // URL that receives each lead (Google Apps Script web app or CRM webhook).
   // It gets a form-encoded POST: name, email, phone, page, consent record and more.
   // WHILE THIS IS EMPTY, LEADS ARE NOT SAVED ANYWHERE.
-  var LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbxTEWt1GK3ovZPe6731KSFNXcKpXej2sUZEiUJx60xRNfyRktoqlLJTBiGnhLTRu38T/exec";
+  var LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbw8AApyJZrLBJsdpHGXtME1z6FofTwVG6wrfQBHq_otAieBqfYBbE5g2gvl6mJUAoa-/exec";
   var PAYMENT_URL = "https://rzp.io/rzp/NMUfS4Eg"; // the link on the page's buttons
   // The page that short link opens. rzp.io drops the details when it redirects, so
   // the form sends people here directly. If the short link changes, change this too.
