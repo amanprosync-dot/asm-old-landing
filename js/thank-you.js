@@ -51,7 +51,7 @@
   fill("reg-phone-line", "You'll receive the details on WhatsApp at +91 ", phone, "");
 })();
 
-/* Google Ads purchase conversion. Sent only if the visitor allowed advertising tools. */
+/* Google Ads purchase conversion. Uses gtag from common.js. */
 (function () {
   "use strict";
 

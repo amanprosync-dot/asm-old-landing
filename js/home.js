@@ -18,7 +18,7 @@
   // --------------------
 
   // Change this whenever the wording of the form's checkboxes or the privacy policy changes.
-  var NOTICE_VERSION = "2026-12-28-short";
+  var NOTICE_VERSION = "2026-12-28-nobanner";
 
   var overlay, form, submitBtn, lastFocus;
 
