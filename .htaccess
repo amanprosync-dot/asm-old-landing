@@ -1,0 +1,31 @@
+# Clean addresses without ".html". For Apache and LiteSpeed hosting.
+# Upload this file to the same folder as index.html.
+#
+# The rules below cover every .html page, including:
+#   /privacy.html    -> /privacy      (Privacy Policy)
+#   /terms.html      -> /terms        (Terms & Conditions)
+#   /refund.html     -> /refund       (Cancellation & Refund Policy)
+#   /thank-you.html  -> /thank-you
+# New pages are covered automatically; there's no need to add them here.
+
+DirectoryIndex index.html
+
+# Stops Apache guessing file names on its own, so only the rules below apply.
+Options -MultiViews
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. /index.html -> /   (anything after "?" is kept)
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+((?:[^?\s\\]*/)?)index\.html[?\s]
+  RewriteRule ^ /%1 [R=301,L,NE]
+
+  # 2. /thank-you.html -> /thank-you   (anything after "?" is kept)
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+([^?\s\\]+)\.html[?\s]
+  RewriteRule ^ /%1 [R=301,L,NE]
+
+  # 3. Show thank-you.html when /thank-you is opened. The address stays clean.
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
