@@ -84,7 +84,7 @@
   // Tracking IDs copied from the current live page.
   // They load only on prosyncedu.com addresses, so local testing
   // never sends page views to your ad accounts.
-  var GTM_ID = "";                    // for example "GTM-XXXXXXX". Do not also paste the GTM snippet into the pages.
+  var GTM_ID = "GTM-KR85QHR";         // Do not also paste the GTM snippet into the pages.
   var META_PIXEL_ID = "646865766429889";
   var GOOGLE_ADS_ID = "AW-10822133412";
   var CLARITY_ID = "z04wazd8ie";
@@ -125,7 +125,7 @@
     load("https://connect.facebook.net/en_US/fbevents.js");
   }
   window.fbq("init", META_PIXEL_ID);
-  window.fbq("track", "PageView");
+  if (!GTM_ID) window.fbq("track", "PageView"); // the GTM container sends PageView itself
 
   // Google Ads
   window.gtag("js", new Date());
