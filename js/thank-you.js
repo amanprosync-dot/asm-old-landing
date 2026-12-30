@@ -74,3 +74,26 @@
     });
   });
 })();
+
+/* Purchase event for Google Tag Manager (trigger: Custom Event "workshop_purchase").
+   The payment page redirects to thank-you?utm_source=asm_v1 with no payment ID, so this
+   fires only for a browser that submitted the form in the last 24 hours, once per
+   submission. It filters out most false visits but does not prove payment. */
+(function () {
+  "use strict";
+  var q = window.PAGE_PARAMS || new URLSearchParams(location.search);
+  if (q.get("utm_source") !== "asm_v1" || !window.whenAdsAllowed) return;
+
+  window.whenAdsAllowed(function () {
+    var saved, counted;
+    try {
+      saved = JSON.parse(localStorage.getItem("prosync_registrant"));
+      counted = localStorage.getItem("prosync_purchase_counted");
+    } catch (e) {}
+    if (!saved || !(Date.now() - saved.at < 86400000) || counted === String(saved.at)) return;
+    try { localStorage.setItem("prosync_purchase_counted", String(saved.at)); } catch (e) {}
+
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "workshop_purchase", transaction_id: "wk-" + saved.at, value: 195, currency: "INR" });
+  });
+})();
