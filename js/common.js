@@ -127,10 +127,12 @@
   window.fbq("init", META_PIXEL_ID);
   if (!GTM_ID) window.fbq("track", "PageView"); // the GTM container sends PageView itself
 
-  // Google Ads
-  window.gtag("js", new Date());
-  window.gtag("config", GOOGLE_ADS_ID);
-  load("https://www.googletagmanager.com/gtag/js?id=" + GOOGLE_ADS_ID);
+  // Google Ads (the GTM container loads this tag itself)
+  if (!GTM_ID) {
+    window.gtag("js", new Date());
+    window.gtag("config", GOOGLE_ADS_ID);
+    load("https://www.googletagmanager.com/gtag/js?id=" + GOOGLE_ADS_ID);
+  }
 
   // Microsoft Clarity
   window.clarity = window.clarity || function () {
