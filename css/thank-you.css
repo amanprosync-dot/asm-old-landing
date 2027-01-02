@@ -1,7 +1,7 @@
 /* Thank-you page: same red/dark theme as the main workshop page. */
 :root { --red: #d50000; --red-title: #d32f2f; --red-bar: #b71c1c; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: "Poppins", sans-serif; color: #000; background: #e6e1df url("../images/backgrounds/paper.jpg") center / cover fixed; min-height: 100vh; display: flex; flex-direction: column; }
+body { font-family: "Poppins", sans-serif; color: #000; background: #e6e1df url("../images/backgrounds/paper.webp") center / cover fixed; min-height: 100vh; display: flex; flex-direction: column; }
 a { color: var(--red-title); }
 .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 15px; }
 .red { color: var(--red); }
@@ -9,7 +9,7 @@ a { color: var(--red-title); }
 
 .notice { background: #000; color: #fff; text-align: center; font-size: 13px; padding: 8px 12px; }
 
-.ty { flex: 1; padding: 40px 0 50px; background: #14021a url("../images/backgrounds/red-gradient.jpg") center / cover; }
+.ty { flex: 1; padding: 40px 0 50px; background: #14021a url("../images/backgrounds/red-gradient.webp") center / cover; }
 .ty-card { background: #fff; border-radius: 12px; padding: 38px 32px 28px; text-align: center; box-shadow: 0 10px 40px rgba(0, 0, 0, .45); border-top: 6px solid var(--red-bar); }
 
 .ty-icon { width: 76px; height: 76px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(#fe1900, #ce0000); box-shadow: 0 6px 20px rgba(213, 0, 0, .4); }

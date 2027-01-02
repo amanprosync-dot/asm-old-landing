@@ -26,8 +26,8 @@ ul { list-style: none; }
 .wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 15px; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
 .split-top { align-items: start; }
-.paper { background: #e6e1df url("../images/backgrounds/paper.jpg") center / cover; }
-.dark { background: #060606 url("../images/backgrounds/dark-radial.jpg") center / cover; color: #fff; text-align: center; }
+.paper { background: #e6e1df url("../images/backgrounds/paper.webp") center / cover; }
+.dark { background: #060606 url("../images/backgrounds/dark-radial.webp") center / cover; color: #fff; text-align: center; }
 .kalam { font-family: var(--kalam); font-weight: 700; }
 .red { color: var(--red); }
 .dark .red, .big-sales .red { color: var(--red-bright); }
@@ -47,7 +47,7 @@ ul { list-style: none; }
 .btn-sub { display: block; font-size: 12px; line-height: 1.6; color: #fff; }
 
 /* ---------- 1. Hero ---------- */
-.hero { background: #14021a url("../images/backgrounds/red-gradient.jpg") center / cover; color: #fff; text-align: center; padding: 60px 0 30px; }
+.hero { background: #14021a url("../images/backgrounds/red-gradient.webp") center / cover; color: #fff; text-align: center; padding: 60px 0 30px; }
 .hero-tag { max-width: 840px; margin: 0 auto; padding: 4px 20px; font-size: 20px; line-height: 32px; background: var(--red-title); border-radius: 25px; }
 .hero h1 { font: 700 60px/1.4 var(--oswald); margin-top: 20px; }
 .hero-text { max-width: 880px; margin: 14px auto 0; font-size: 18px; font-weight: 300; line-height: 27px; }
@@ -78,7 +78,7 @@ ul { list-style: none; }
 .amar p { max-width: 344px; margin: 12px auto 0; font-size: 18px; font-weight: 300; line-height: 37px; }
 
 /* ---------- 3. Why Amazon ---------- */
-.why { background: #ebebeb url("../images/backgrounds/linen.jpg") center top / cover; text-align: center; padding: 78px 17px 100px; }
+.why { background: #ebebeb url("../images/backgrounds/linen.webp") center top / cover; text-align: center; padding: 78px 17px 100px; }
 .why h2 { font: 700 48px/1.2 var(--roboto); }
 .why-sub { font: 400 34px/1.2 var(--roboto); margin-top: 6px; }
 .cards { display: grid; gap: 34px 17px; }
@@ -99,7 +99,7 @@ ul { list-style: none; }
 .story-text p + p { margin-top: 16px; }
 
 /* ---------- 5. Decision ---------- */
-.decision { background: #2a0003 url("../images/backgrounds/red-grunge.jpg") center / 100% 100%; color: #fff; padding: 36px 0; }
+.decision { background: #2a0003 url("../images/backgrounds/red-grunge.webp") center / 100% 100%; color: #fff; padding: 36px 0; }
 .decision .split { max-width: 1170px; }
 .decision h2 { font: 700 47px/1.2 var(--oswald); margin-bottom: 10px; }
 .decision p { font-size: 22px; font-weight: 500; line-height: 33px; }
@@ -114,7 +114,7 @@ ul { list-style: none; }
 .pad { padding: 24px 15px 0; }
 .sales-text { font-size: 17px; line-height: 25.5px; }
 .sales-text p + p { margin-top: 25px; }
-.big-sales { margin-top: 50px; padding: 36px 65px 60px; background: #14021a url("../images/backgrounds/red-gradient.jpg") center / cover; border-radius: 6px; color: #fff; text-align: center; }
+.big-sales { margin-top: 50px; padding: 36px 65px 60px; background: #14021a url("../images/backgrounds/red-gradient.webp") center / cover; border-radius: 6px; color: #fff; text-align: center; }
 .big-sales h2 { font: italic 700 40px/1.4 var(--oswald); text-transform: capitalize; }
 .big-sales p { font-size: 18px; line-height: 27px; text-transform: capitalize; }
 .shots-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 56px; }
@@ -140,7 +140,7 @@ ul { list-style: none; }
 .offer-bundle { width: 688px; margin: 20px auto 0; }
 .offer-h { font: 700 62px/1.45 var(--oswald); text-transform: capitalize; margin-top: 130px; }
 .discover { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; text-align: left; font-size: 17px; line-height: 27px; }
-.discover li { display: flex; gap: 8px; align-items: center; min-height: 74px; padding: 14px 40px 14px 66px; border-radius: 7px; background: #e4e4e4 url("../images/backgrounds/linen.jpg") center / cover; }
+.discover li { display: flex; gap: 8px; align-items: center; min-height: 74px; padding: 14px 40px 14px 66px; border-radius: 7px; background: #e4e4e4 url("../images/backgrounds/linen.webp") center / cover; }
 .discover li:last-child:nth-child(odd) { grid-column: 1 / -1; width: 574px; max-width: 100%; margin: 0 auto; justify-content: center; padding: 14px 24px; }
 .offer-ticket { width: 1110px; margin: 10px auto 0; }
 .price { font-family: var(--rubik); margin-top: 20px; }
@@ -182,7 +182,7 @@ ul { list-style: none; }
 .chats img:last-child { grid-column: 1 / -1; width: 788px; margin: 0 auto; }
 
 /* ---------- 12. FAQ ---------- */
-.faqs { background: #f4f5f6 url("../images/backgrounds/waves.jpg") center / cover; padding: 38px 0 70px; }
+.faqs { background: #f4f5f6 url("../images/backgrounds/waves.webp") center / cover; padding: 38px 0 70px; }
 .faqs h2 { font: 700 61px/85px var(--oswald); color: #fff; text-align: center; background: var(--red-bar); border-radius: 3px; padding: 0 10px; max-width: 1080px; margin: 0 auto 48px; }
 .faq { max-width: 940px; margin: 0 auto 34px; padding: 18px 32px 26px 22px; background: #f3f1ff; border: 1px dashed #000; border-radius: 15px; }
 .faq h3 { display: flex; gap: 8px; align-items: flex-start; width: fit-content; max-width: 100%; min-width: 70%; padding: 0 0 12px 30px; font: 700 22px/30px var(--opensans); border-bottom: 1px dashed #000; }
